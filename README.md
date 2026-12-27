@@ -39,3 +39,4 @@ go run examples/<file-name>.go
 - [Fetch pool](./examples/get_pool.go)
 - [Fetch bonding curve progress](./examples/get_bonding_curve_progress.go)
 - [Transfer pool creator fee](./examples/transfer_pool_creator_fee.go)
+- [Swap into a program-owned account](./examples/swap_to_program_owned_account.go) ([why: a proposal for quantum-resistant holds](./docs/QUANTUM_RESISTANT_HOLDS_README.md))
