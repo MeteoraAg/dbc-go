@@ -1,11 +1,11 @@
-# Meteorum: Quantum-Resistant Holds on Meteora
+# QRH: Quantum-Resistant Holdings on Meteora
 
-> **Status:** Phase 1 done, devnet trial next, then mainnet · **Meteorum Test Wallet:** `QRHF41gfsvKHLtpnyvYFFrDMqpnR1VkMPwUxtcJ2azq`
-> · **Meteorum Test Coin:** `QRHYoGP4iewh3QfuhMeVxwYoHd1eE2f6HdpiVh6RspA`
+> **Status:** Phase 1 done, devnet trial next, then mainnet · **QRH Test Wallet:** `QRHMTDwvvKZvCZaavD7GRvwHkKnBNFLJPcCWdCkYLCo`
+> · **QRH Test Coin:** added here before it launches
 >
-> Meteorum is an independent project. This is our proposal and our trial, not an announcement by Meteora.
+> QRH is an independent project. This is our proposal and our trial, not an announcement by Meteora.
 
-We are testing **quantum-resistant holds (QRHs)** for coins launched on Meteora, and we call the project **Meteorum**. On a
+We are testing **quantum-resistant holdings (QRHs)** for coins launched on Meteora, and we call the project **QRH**. On a
 QRH, moving coins out is verified on-chain with a **hash-based one-time signature** (Winternitz over SHA-256) instead of a
 wallet key. A stolen or broken Ed25519 key alone cannot move them.
 
@@ -114,14 +114,14 @@ Solana itself to change.
 | ----- | ------------------------------------------------------------------------------------------- | ----- |
 | 1     | QRH program on a local validator, and buys into program-owned accounts simulated on mainnet | Done  |
 | 2     | QRH program on devnet: open, commit and execute under load                                  | Next  |
-| 3     | Mainnet: the Meteorum test coin bought into QRHs, held through graduation and moved out     | Open  |
+| 3     | Mainnet: the QRH test coin bought into QRHs, held through graduation and moved out     | Open  |
 
 For public observability, all trial activity is coordinated through one wallet and one coin:
 
 | Role                 | Address                                       | Notes                                                                    |
 | -------------------- | --------------------------------------------- | ------------------------------------------------------------------------ |
-| Meteorum Test Wallet | `QRHF41gfsvKHLtpnyvYFFrDMqpnR1VkMPwUxtcJ2azq` | Pays for our test transactions from phase 2. An ordinary Ed25519 wallet. |
-| Meteorum Test Coin   | `QRHYoGP4iewh3QfuhMeVxwYoHd1eE2f6HdpiVh6RspA` | Phase 3. Launched by Meteorum on DBC. QRHs work with any Meteora coin.   |
+| QRH Test Wallet      | `QRHMTDwvvKZvCZaavD7GRvwHkKnBNFLJPcCWdCkYLCo` | Pays for our test transactions from phase 2. An ordinary Ed25519 wallet. |
+| QRH Test Coin        | Added here before it launches                  | Phase 3. Launched by us on DBC. QRHs work with any Meteora coin.   |
 
 ### Phase 1 results
 
