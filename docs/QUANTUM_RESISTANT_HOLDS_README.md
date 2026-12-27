@@ -1,6 +1,7 @@
 # Meteorum: Quantum-Resistant Holds on Meteora
 
 > **Status:** Phase 1 done, devnet trial next, then mainnet · **Meteorum Test Wallet:** `QRH7ALNFen3PKKsecjmUVxYySZwF8AUuRBgpwBFEhuQ`
+> · **Meteorum Test Coin:** `QRHYoGP4iewh3QfuhMeVxwYoHd1eE2f6HdpiVh6RspA`
 >
 > Meteorum is an independent project. This is our proposal and our trial, not an announcement by Meteora.
 
@@ -120,7 +121,7 @@ For public observability, all trial activity is coordinated through one wallet a
 | Role                 | Address                                       | Notes                                                                    |
 | -------------------- | --------------------------------------------- | ------------------------------------------------------------------------ |
 | Meteorum Test Wallet | `QRH7ALNFen3PKKsecjmUVxYySZwF8AUuRBgpwBFEhuQ` | Pays for our test transactions from phase 2. An ordinary Ed25519 wallet. |
-| Meteorum Test Coin   | Added here before it launches                 | Phase 3. Launched by Meteorum on DBC. QRHs work with any Meteora coin.   |
+| Meteorum Test Coin   | `QRHYoGP4iewh3QfuhMeVxwYoHd1eE2f6HdpiVh6RspA` | Phase 3. Launched by Meteorum on DBC. QRHs work with any Meteora coin.   |
 
 ### Phase 1 results
 
