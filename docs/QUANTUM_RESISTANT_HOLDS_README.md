@@ -1,42 +1,33 @@
-# Quantum-Resistant Holds
+# Meteorum: Quantum-Resistant Holds on Meteora
 
-> **Status:** Proposal, open for review. Not deployed on mainnet, not audited. · **Written by:** Meteorum, an independent
-> project. Not announced, reviewed or endorsed by Meteora.
+> **Status:** Phase 1 done, mainnet trial next · **Meteorum Test Wallet:** `QRH7ALNFen3PKKsecjmUVxYySZwF8AUuRBgpwBFEhuQ`
+>
+> Meteorum is an independent project. This is our proposal and our trial, not an announcement by Meteora.
 
-We propose **quantum-resistant holds (QRHs)** for coins launched on the Dynamic Bonding Curve (DBC). A QRH is a program
-account that holds one coin for one person. Coins leave it only with a **hash-based one-time signature** (Winternitz over
-SHA-256), so a wallet's Ed25519 key alone cannot move them.
+We are testing **quantum-resistant holds (QRHs)** for coins launched on Meteora, and we call the project **Meteorum**. On a
+QRH, moving coins out is verified on-chain with a **hash-based one-time signature** (Winternitz over SHA-256) instead of a
+wallet key. A stolen or broken Ed25519 key alone cannot move them.
 
-The proposal is fully backwards compatible. It needs **no change to DBC or DAMM v2**. Coins stay ordinary SPL Token or
-Token-2022 coins, and integrations that do nothing keep working.
+It is fully backwards compatible and needs **no change to DBC or DAMM v2**. Integrations that do not update keep working.
+Coins stay ordinary SPL Token or Token-2022 coins.
 
-## What it means for holders
+## What is coming for holders
 
-- A coin can be bought straight into a QRH. The coins never pass through the buyer's wallet.
-- It works on the bonding curve and after graduation to DAMM v2.
-- Each key signs once. Every signature moves the QRH to its next key, so a signature seen on chain cannot be used again.
-- There is no admin key. A holder who loses their recovery phrase loses access to the coins in the QRH.
-- Opening a QRH costs about 0.0015 SOL in rent.
-
-## Why not a transfer hook
-
-DBC already supports transfer hooks, but they cannot carry this rule for the life of a coin:
-
-- DBC revokes the hook program and its authority when the curve completes, so the protection would end at graduation
-  (see [`process_swap.rs`](https://github.com/MeteoraAg/dynamic-bonding-curve/blob/4d8f638bca11ddd6e9a84bde3d8077abd4fbc127/programs/dynamic-bonding-curve/src/instructions/swap/process_swap.rs#L367)).
-- If the hook program stops working, every swap stops. [Issue 241](https://github.com/MeteoraAg/dynamic-bonding-curve/issues/241) reports
-  four pools where this happened.
-
-A QRH keeps the rule with the holder, so nothing has to survive migration.
+- Any Meteora coin can be held in a normal wallet or in a QRH. The holder chooses, coin by coin.
+- Coins can be bought straight into a QRH, so they never pass through the buyer's wallet.
+- A QRH works on the bonding curve and keeps working after graduation to DAMM v2.
+- The full one-time public key is never stored on-chain, only its 32-byte SHA-256 hash (`root`).
+- Each key signs once. Every signature moves the QRH to its next key, so a signature seen on-chain cannot be reused.
+- There is no admin key. Opening a QRH costs about 0.0015 SOL in rent.
 
 ## Buying into a QRH
 
-`swap` pays the bought coins into `output_token_account`. DBC and DAMM v2 do not require that account to belong to the
-payer, so it can be the token account of a QRH.
+There are **no changes to trade instructions**. `swap` pays the bought coins into `output_token_account`, and neither DBC
+nor DAMM v2 requires that account to belong to the payer. It can be the token account of a QRH.
 
 ### TS SDK
 
-This example runs against `@meteora-ag/dynamic-bonding-curve-sdk` 2.x. `hold` is the address of an open QRH.
+Runs against `@meteora-ag/dynamic-bonding-curve-sdk` 2.x. `hold` is the address of an open QRH.
 
 ```ts
 import { DynamicBondingCurveClient } from "@meteora-ag/dynamic-bonding-curve-sdk";
@@ -113,52 +104,72 @@ expiry slot. We recommend a limit of **800,000 CU** for `commit`. The most we me
 
 The coins sit in the QRH's associated token account, so balances can be read like any other token balance.
 
-## What we have tested
+## What we are testing
 
-| Check                                                       | Result                                                                                      |
-| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| DBC `swap` into an account owned by a program address       | Succeeds in a mainnet simulation, pool `57KnHjQcu6jaDPptXvM32CSdT4nP1mcjn54oPtfXhMXi`        |
-| DAMM v2 `swap` into an account owned by a program address   | Succeeds in a mainnet simulation, pool `6VxucyJRTbi6WzX3wSZe4bpW5eHHC4EeJrCcsJXhynPw`        |
-| Go example, SPL Token coins                                 | Builds, and succeeds in a mainnet simulation on two pools that are on their curve            |
-| QRH program, SPL Token and Token-2022                       | 36 of 36 checks pass on a local validator                                                   |
+We want to know if quantum-resistant ownership can work on Meteora today, under real market conditions, without waiting for
+Solana itself to change.
 
-The simulations ran on December 27, 2026 and sent no transaction. The DBC pool was still on its curve at that time. The 36
-checks cover, among others: the owner's wallet key cannot move the coins, a used signature is refused, a changed amount or
-target is refused, and an expired action moves nothing.
+| Phase | What                                                                                        | State |
+| ----- | ------------------------------------------------------------------------------------------- | ----- |
+| 1     | QRH program on a local validator, and buys into program-owned accounts simulated on mainnet | Done  |
+| 2     | QRH program on devnet: open, commit and execute under load                                  | Next  |
+| 3     | Mainnet: the Meteorum test coin bought into QRHs, held through graduation and moved out     | Open  |
 
-## Proposed trial
+For public observability, all trial activity is coordinated through one wallet and one coin:
 
-Nothing below has started. We would run it on devnet first and publish the results, good or bad.
+| Role                 | Address                                       | Notes                                                                    |
+| -------------------- | --------------------------------------------- | ------------------------------------------------------------------------ |
+| Meteorum Test Wallet | `QRH7ALNFen3PKKsecjmUVxYySZwF8AUuRBgpwBFEhuQ` | Pays for our test transactions from phase 2. An ordinary Ed25519 wallet. |
+| Meteorum Test Coin   | Added here before it launches                 | Phase 3. Launched by Meteorum on DBC. QRHs work with any Meteora coin.   |
 
-| Metric                                    | Target       |
-| ----------------------------------------- | ------------ |
-| Coins moved without a valid one-time key  | 0            |
-| `commit` + `execute` pairs completed      | ≥ 1,000      |
-| Success rate of valid actions             | ≥ 99.5%      |
-| Most compute in one transaction           | ≤ 650,000 CU |
+### Phase 1 results
 
-### Test wallet
+| Check                                          | Result                                                                                |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------- |
+| QRH program, SPL Token and Token-2022          | 36 of 36 checks pass on a local validator                                             |
+| DBC `swap` into a program-owned account        | Succeeds in a mainnet simulation, pool `57KnHjQcu6jaDPptXvM32CSdT4nP1mcjn54oPtfXhMXi` |
+| DAMM v2 `swap` into a program-owned account    | Succeeds in a mainnet simulation, pool `6VxucyJRTbi6WzX3wSZe4bpW5eHHC4EeJrCcsJXhynPw` |
+| Go example                                     | Builds, and succeeds in a mainnet simulation on two pools                             |
+| Most compute in one transaction                | About 618,000 CU                                                                      |
 
-| Role                    | Address                                       | Notes                                                                                 |
-| ----------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------- |
-| Meteorum's test wallet  | `QRH7ALNFen3PKKsecjmUVxYySZwF8AUuRBgpwBFEhuQ` | Run by Meteorum, not by Meteora. An ordinary Ed25519 wallet that will pay for our tests. No activity yet. |
+The simulations ran on December 27, 2026 and sent no transaction. The 36 checks cover, among others: the owner's wallet key
+cannot move the coins, a used signature is refused, a changed amount or target is refused, and an expired action moves
+nothing.
 
-Our test transactions will come from this wallet, so anyone can follow them.
+### Trial success targets
 
-## What we are asking Meteora
+| Metric                                   | Target       |
+| ---------------------------------------- | ------------ |
+| Coins moved without a valid one-time key | 0            |
+| `commit` + `execute` pairs completed     | ≥ 1,000      |
+| Success rate of valid actions            | ≥ 99.5%      |
+| Most compute in one transaction          | ≤ 650,000 CU |
+
+We will publish the results here, good or bad.
+
+## Why not a transfer hook
+
+- DBC revokes the hook program and its authority when the curve completes, so the protection would end at graduation
+  (see [`process_swap.rs`](https://github.com/MeteoraAg/dynamic-bonding-curve/blob/4d8f638bca11ddd6e9a84bde3d8077abd4fbc127/programs/dynamic-bonding-curve/src/instructions/swap/process_swap.rs#L367)).
+- If the hook program stops working, every swap stops.
+  [Issue 241](https://github.com/MeteoraAg/dynamic-bonding-curve/issues/241) reports four pools where this happened.
+
+## Questions for Meteora
 
 1. Can integrators rely on `output_token_account` belonging to someone other than the payer in `swap` and `swap2`? It works
    today. We did not find it documented.
-2. If so, would a short documentation page with the example above be welcome?
+2. Would a short documentation page with the example above be welcome?
 
 ## Security notes
 
 - Winternitz parameters: w = 256, 26 chains of 28 bytes, 192-bit message digest, SHA-256 throughout.
-- Transactions are still signed with **Ed25519**. A QRH protects coins at rest. It does not make Solana, DBC or a coin's
-  pool quantum-resistant.
-- To sell, coins first move to a wallet's token account. From then on they are protected only by that wallet.
-- The program has not been audited. Its source will be public before any mainnet deployment.
+- Transaction signatures remain **Ed25519**. A QRH protects coins at rest. It does not make Solana, DBC or a pool
+  quantum-resistant.
+- To sell, coins first move to a wallet's token account. From then on only that wallet protects them.
+- A holder who loses their recovery phrase loses access to the coins in the QRH.
+- The program is not on mainnet and has not been audited. Its source will be public before any mainnet deployment.
 
-## Disclosure
+## SDKs
 
-Meteorum plans to launch a coin on DBC. That coin is not a Meteora product, and this proposal does not depend on it.
+- DBC TS SDK: https://www.npmjs.com/package/@meteora-ag/dynamic-bonding-curve-sdk
+- DAMM v2 TS SDK: https://www.npmjs.com/package/@meteora-ag/cp-amm-sdk
