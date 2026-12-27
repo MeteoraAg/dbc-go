@@ -1,7 +1,7 @@
 # QRH: Quantum-Resistant Holdings on Meteora
 
 > **Status:** Phase 1 done, devnet trial next, then mainnet · **QRH Test Wallet:** `QRHMTDwvvKZvCZaavD7GRvwHkKnBNFLJPcCWdCkYLCo`
-> · **QRH Test Coin:** added here before it launches
+> · **QRH Test Coin:** `QRHaafDF65XKmH67uJ6XpdLnhoDUgGx7GPfZ26QSndE`
 >
 > QRH is an independent project. This is our proposal and our trial, not an announcement by Meteora.
 
@@ -121,7 +121,7 @@ For public observability, all trial activity is coordinated through one wallet a
 | Role                 | Address                                       | Notes                                                                    |
 | -------------------- | --------------------------------------------- | ------------------------------------------------------------------------ |
 | QRH Test Wallet      | `QRHMTDwvvKZvCZaavD7GRvwHkKnBNFLJPcCWdCkYLCo` | Pays for our test transactions from phase 2. An ordinary Ed25519 wallet. |
-| QRH Test Coin        | Added here before it launches                  | Phase 3. Launched by us on DBC. QRHs work with any Meteora coin.   |
+| QRH Test Coin        | `QRHaafDF65XKmH67uJ6XpdLnhoDUgGx7GPfZ26QSndE` | Phase 3. Launched by us on DBC. QRHs work with any Meteora coin.   |
 
 ### Phase 1 results
 
