@@ -1,6 +1,6 @@
 # Meteorum: Quantum-Resistant Holds on Meteora
 
-> **Status:** Phase 1 done, mainnet trial next · **Meteorum Test Wallet:** `QRH7ALNFen3PKKsecjmUVxYySZwF8AUuRBgpwBFEhuQ`
+> **Status:** Phase 1 done, devnet trial next, then mainnet · **Meteorum Test Wallet:** `QRH7ALNFen3PKKsecjmUVxYySZwF8AUuRBgpwBFEhuQ`
 >
 > Meteorum is an independent project. This is our proposal and our trial, not an announcement by Meteora.
 
